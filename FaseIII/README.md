@@ -78,6 +78,27 @@ El segundo YAML permite solicitar un redeploy **únicamente** mediante `workflow
 
 La regresión logística tuvo alta accuracy exploratoria sobre prueba reducida y problemas posteriores con entradas fuera de alcance. Antes de cualquier uso institucional se requieren validación independiente, auditoría de sesgos, seguridad, roles, trazas confiables, monitoreo continuo, pruebas de carga y autorización formal. El valor de negocio es **potencial**, no un ROI demostrado.
 
+## Validación de CI y control de despliegue — resultados comprobados
+
+La Fase III cuenta con una ejecución exitosa del workflow `fase3-ci.yml` en GitHub Actions: `validar-y-versionar` (**Success, 5 s**) y `verificar-contenedor-fase2` (**Success, 27 s**). El artefacto de CI incluye `manifest.json` con huellas SHA-256 para el inventario de componentes; esto acredita trazabilidad binaria, no calidad predictiva.
+
+| Evidencia | Resultado | Estado |
+|---|---|---|
+| Validación y versionado | Job `validar-y-versionar` | Comprobado |
+| Docker y pruebas HTTP | Job `verificar-contenedor-fase2` | Comprobado |
+| Versionado de artefactos | `manifest.json`, seis elementos inventariados | Comprobado |
+| Bloqueo sin autorización | `fase3-deploy.yml` ejecución **#1**, commit `3d29b8e`, ambos jobs `Skipped` en **2 s** | Comprobado |
+| Redeploy autorizado a Render | No ejecutado en Fase III | Pendiente / no reclamado |
+
+![Evidencia CD: bloqueo sin autorización](evidencias/E-CD-01_Bloqueo_sin_autorizacion.png)
+
+*Figura. GitHub Actions omitió los jobs `validar` y `desplegar` al no cumplirse la condición `confirmacion == APROBADO`. Es prueba negativa de control, no demostración de un despliegue exitoso.*
+
+Documentación: [Pipeline MLOps/GitOps actualizado](docs/01_Pipeline_MLOps_GitOps_CIMA.pdf) · [Operación y monitoreo actualizado](docs/02_Operacion_y_Monitoreo_CIMA.pdf).
+
+**Alcance:** el trabajo de observabilidad de Actividad 8 sigue identificado como simulación offline. CIMA es un prototipo académico, no un servicio bancario listo para producción.
+
+
 ## Referencias
 
 - [Proyecto completo](https://github.com/alfredosalazar-ai/deep-learning-experiments)
