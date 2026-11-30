@@ -31,7 +31,7 @@ CIMA clasifica consultas relativas a movimientos de pago de adjudicados en `INDI
 | Documento explicativo | [01 Pipeline PDF](docs/01_Pipeline_MLOps_GitOps_CIMA.pdf) |
 | Documento de operación | [02 Operación PDF](docs/02_Operacion_y_Monitoreo_CIMA.pdf) |
 | Portfolio profesional | [Presentacïón](portfolio/CIMA_FaseIII_Portfolio_Alfredo_Salazar.pdf) |
-| Entrevista | [Podcast](Podcast_CIMA.m4a) - [Arquitectura](Arquitectura_proyecto.mp4) |
+| Entrevista | [Podcast](Presentacion/Podcast_CIMA.m4a) - [Arquitectura](Presentacion/Arquitectura_proyecto.mp4) |
 | Matriz de evidencias | [Guía](evidencias/GUIA_EVIDENCIAS.md) · [Registro de tests](evidencias/pruebas_locales.txt) |
 
 ## Publicación correcta de los workflows
